@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+}
+
+/* Render del markdown que devuelve el LLM */
+.prose-rag p {
+  margin: 0.45rem 0;
+  line-height: 1.6;
+}
+.prose-rag strong {
+  @apply text-ink font-semibold;
+}
+.prose-rag ul {
+  margin: 0.45rem 0 0.45rem 1.15rem;
+  list-style: disc;
+}
+.prose-rag ol {
+  margin: 0.45rem 0 0.45rem 1.15rem;
+  list-style: decimal;
+}
+.prose-rag code {
+  @apply bg-soft text-ink rounded px-1 py-0.5 text-[0.85em];
+}
+
+/* Scrollbar sutil */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply bg-line rounded-full;
+}
