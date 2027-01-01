@@ -12,10 +12,14 @@ import time
 import uuid
 from pathlib import Path
 
-DEV = os.environ.get("RAG_HOME", "/mnt/d/PROYECTOS/RAG/dev")
-MINERU = os.path.join(DEV, "v_mineru", "bin", "mineru")
-UPLOADS = "/mnt/d/PROYECTOS/RAG/DOCS/uploads"
-MINERU_OUT = "/mnt/d/PROYECTOS/RAG/DOCS/ingesta"
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+_DATA_DIR = Path(os.environ.get("RAG_DATA_DIR", _REPO_ROOT / "data"))
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", _DATA_DIR / "docs"))
+
+DEV = os.environ.get("RAG_HOME", str(_REPO_ROOT / "core"))
+MINERU = os.environ.get("MINERU_BIN", os.path.join(DEV, "v_mineru", "bin", "mineru"))
+UPLOADS = os.environ.get("RAG_UPLOADS_DIR", str(_DOCS_DIR / "uploads"))
+MINERU_OUT = os.environ.get("RAG_INGESTA_DIR", str(_DOCS_DIR / "ingesta"))
 
 # Fases del pipeline, en orden.
 FASES = ["recibido", "ocr", "chunking", "embeddings", "indexado"]
@@ -48,8 +52,13 @@ def _run(job_id: str, pdf_path: str, rag):
         _set(job_id, "ocr")
         os.makedirs(MINERU_OUT, exist_ok=True)
         # backend 'pipeline' (modelos ligeros): el 'auto'/VLM-vLLM no cabe junto al RAG en la GPU.
-        proc = subprocess.run([MINERU, "-p", pdf_path, "-o", MINERU_OUT, "-b", "pipeline"],
-                              capture_output=True, text=True, timeout=5400)
+        proc = subprocess.run(
+            [MINERU, "-p", pdf_path, "-o", MINERU_OUT, "-b", "pipeline"],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=5400,
+        )
         if proc.returncode != 0:
             raise RuntimeError((proc.stderr or proc.stdout or "MinerU falló")[-600:])
 

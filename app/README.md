@@ -1,4 +1,4 @@
-# NEORA · Asistente Normativo RAG
+# rag-normativo-32069 · Asistente Normativo RAG
 
 Aplicación full-stack que expone el pipeline RAG **evaluado y validado por benchmark** en
 `DOCS/test_avanzado/` sobre el **Reglamento de la Ley N° 32069** (Contrataciones Públicas).
@@ -27,27 +27,28 @@ Frontend (Vite + React + Tailwind)  ──/api──>  Backend (FastAPI)
 Pipeline (config ganadora): **MinerU** (carga) · **chunking parent-article + cap** · **nomic-embed-text-v2-moe**
 (Ollama) · **FAISS** denso + **bge-reranker-v2-m3** · generación con **Cohere Command A** en **OCI Generative AI**.
 
-Colores de la UI tomados de [moonlabsai.com](https://www.moonlabsai.com/) (acento `#00e0a7`, tinta `#0f172a`, fondo `#f8fafc`).
+Paleta de colores de la UI: acento `#00e0a7`, tinta `#0f172a`, fondo `#f8fafc`.
 
 ## Requisitos previos
 
-- El venv `v` del proyecto (`/mnt/d/PROYECTOS/RAG/dev/v`) con las dependencias del RAG + FastAPI.
+- Un entorno virtual Python (`venv`) con las dependencias del RAG + FastAPI.
 - **Ollama** corriendo (contenedor `Models-RAG`) con `nomic-embed-text-v2-moe`.
 - Credenciales OCI en `OCI/config` (config + key.pem + .env) para Command A.
 - GPU disponible (reranker + embeddings).
 
-## Ubicación
+## Ubicación y Portabilidad
 
-Esta app vive en `/mnt/d/PROYECTOS/RAG/devt1/app` y **reutiliza el core del proyecto RAG**
-en `/mnt/d/PROYECTOS/RAG/dev` (venv `v/`, `rag/`, y los recursos `DOCS/`, `OCI/`). La raíz del
-core es configurable con la variable de entorno `RAG_HOME` (por defecto `…/RAG/dev`).
+Esta app vive en `app/` y **reutiliza el core del proyecto RAG** en `core/`
+(módulos en `core/rag/`, y datos en `data/docs/` por defecto). Las rutas son configurables
+mediante variables de entorno (`RAG_HOME`, `RAG_DATA_DIR`, `RAG_DOCS_DIR`, `RAG_INGESTA_DIR`,
+`RAG_UPLOADS_DIR`, `RAG_BASE_MD`).
 
 ## Ejecución
 
-**Backend** (desde `devt1/app/backend`, usando el venv del core):
+**Backend** (desde `app/backend`, usando tu entorno Python):
 ```bash
-cd /mnt/d/PROYECTOS/RAG/devt1/app/backend
-/mnt/d/PROYECTOS/RAG/dev/v/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000
+cd app/backend
+python -m uvicorn main:app --host 0.0.0.0 --port 8000
 # Primera carga ~75s (embeddings + reranker); luego /api/health responde {ready:true}
 ```
 

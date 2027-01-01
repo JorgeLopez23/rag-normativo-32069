@@ -1,5 +1,5 @@
 """
-main.py — API FastAPI del Asistente Normativo Moonlabs (RAG + LangGraph).
+main.py — API FastAPI del Asistente Normativo rag-normativo-32069 (RAG + LangGraph).
 
 Endpoints:
   GET  /api/health    → estado y modelo
@@ -14,17 +14,16 @@ import os
 import shutil
 import time
 from contextlib import asynccontextmanager
-from typing import List, Optional
+from typing import Annotated
 
+import ingesta_portal as ingest  # alias: evita choque con dev/rag/ingest.py en sys.path
 from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
-
-from rag_engine import get_rag, MODEL, DOC_NOMBRE, MD
 from graph import build_rag_graph
+from pydantic import BaseModel
+from rag_engine import DOC_NOMBRE, MD, MODEL, get_rag
 from rag_full import PROMPT_TMPL
-import ingesta_portal as ingest   # alias: evita choque con dev/rag/ingest.py en sys.path
 
 STATE: dict = {"rag": None, "graph": None, "ready": False}
 
@@ -41,7 +40,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Moonlabs — Asistente Normativo RAG", version="1.0", lifespan=lifespan)
+app = FastAPI(title="rag-normativo-32069 — Asistente Normativo RAG", version="1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
@@ -53,7 +52,7 @@ class AskReq(BaseModel):
 class ValidateReq(BaseModel):
     section: str
     indication: str
-    query: Optional[str] = None
+    query: str | None = None
 
 
 @app.get("/api/health")
@@ -148,7 +147,7 @@ def documents():
 
 
 @app.post("/api/ingest")
-async def ingest_upload(file: UploadFile = File(...)):
+def ingest_upload(file: Annotated[UploadFile, File()]):
     """Sube un PDF y lanza su ingesta. Devuelve un job_id para seguir el progreso."""
     os.makedirs(ingest.UPLOADS, exist_ok=True)
     dest = os.path.join(ingest.UPLOADS, file.filename)

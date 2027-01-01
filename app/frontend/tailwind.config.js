@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Paleta extraída de moonlabsai.com (variables CSS de la propia página).
+// Paleta de marca de rag-normativo-32069.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {

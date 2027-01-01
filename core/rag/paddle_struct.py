@@ -9,17 +9,18 @@ en orden (pX) para que el pipeline híbrido los alinee con las páginas de Oracl
 
 Ejecutar:  v_paddle/bin/python rag/paddle_struct.py [--cpu] [DPI]
 """
-import time, sys
+import os, sys, time
 from pathlib import Path
 
 import fitz  # PyMuPDF
 from paddleocr import PPStructureV3
 
-OUT = Path("/mnt/d/PROYECTOS/RAG/DOCS/paddle_out")
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+OUT = _DOCS_DIR / "paddle_out"
 DOCS = [
-    "/mnt/d/PROYECTOS/RAG/DOCS/recepcion W-13555 (3).pdf",
-    "/mnt/d/PROYECTOS/RAG/DOCS/contrato pagina 3.pdf",
-    "/mnt/d/PROYECTOS/RAG/DOCS/2364207-1-5paginas.pdf",
+    str(_DOCS_DIR / "recepcion W-13555 (3).pdf"),
+    str(_DOCS_DIR / "contrato pagina 3.pdf"),
+    str(_DOCS_DIR / "2364207-1-5paginas.pdf"),
 ]
 DPI = next((int(a) for a in sys.argv[1:] if a.isdigit()), 300)
 

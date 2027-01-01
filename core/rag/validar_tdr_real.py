@@ -8,13 +8,15 @@ contexto previo; el RAG recupera el artículo del Reglamento y dicta CUMPLE/NO C
 
 Ejecutar:  v/bin/python rag/validar_tdr_real.py
 """
-import sys, re, json, time
+import json, os, re, sys, time
+from pathlib import Path
 sys.path.insert(0, "rag")
 from rag_full import RAG
 
-MD = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/2364207-1/auto/2364207-1.md"
-TDR = "/mnt/c/Proyectos/tdr/tdr_coffee_break_capacitacion_salud.txt"
-OUT = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/resultados_validacion_tdr_real.json"
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+MD = os.environ.get("RAG_BASE_MD", str(_DOCS_DIR / "test_avanzado" / "2364207-1" / "auto" / "2364207-1.md"))
+TDR = os.environ.get("RAG_TDR_PATH", str(_DOCS_DIR / "tdr" / "tdr_coffee_break_capacitacion_salud.txt"))
+OUT = str(_DOCS_DIR / "test_avanzado" / "resultados_validacion_tdr_real.json")
 
 
 def parse_tdr(texto):

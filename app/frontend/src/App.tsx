@@ -78,7 +78,7 @@ export default function App() {
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_12px_#00e0a7]" />
             <div>
               <h1 className="text-lg font-bold tracking-tight leading-none">
-                Moonlabs <span className="text-muted font-medium">· Asistente Normativo</span>
+                rag-normativo-32069 <span className="text-muted font-medium">· Asistente Normativo</span>
               </h1>
               <p className="text-[0.7rem] text-muted mt-0.5">RAG sobre la Ley N° 32069 y su Reglamento</p>
             </div>

@@ -16,7 +16,10 @@ Nota: parent recupera artículos completos → más texto por chunk; se reporta 
 
 Ejecutar:  python -u rag/eval_chunking_reglamento.py
 """
-import sys, json, time
+import json
+import os
+import sys
+import time
 sys.path.insert(0, "rag")
 from pathlib import Path
 from langchain_ollama import OllamaEmbeddings
@@ -26,8 +29,9 @@ from sentence_transformers import CrossEncoder
 from rag_full import embed_batch, chunk_tablas_intactas, OLLAMA, EMBED, RERANKER, POOL, K
 from chunk_jerarquico import chunk_jerarquico, chunk_parent_article
 
-MD = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/2364207-1/auto/2364207-1.md"
-OUT = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/eval_chunking_retrieval.json"
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+MD = os.environ.get("RAG_BASE_MD", str(_DOCS_DIR / "test_avanzado" / "2364207-1" / "auto" / "2364207-1.md"))
+OUT = str(_DOCS_DIR / "test_avanzado" / "eval_chunking_retrieval.json")
 
 # Preguntas factuales del reglamento con substring distintivo (verificado único/casi-único)
 PREGUNTAS = [

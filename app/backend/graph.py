@@ -14,15 +14,18 @@ Un único grafo con 3 nodos atómicos que reflejan el pipeline evaluado:
 
 El estado fluye entre nodos; cada nodo devuelve solo las claves que actualiza.
 """
+import os
 import re
 import sys
-import os
-from typing import List, Optional, TypedDict
+from pathlib import Path
+from typing import TypedDict
 
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import END, START, StateGraph
 
-sys.path.insert(0, os.path.join(os.environ.get("RAG_HOME", "/mnt/d/PROYECTOS/RAG/dev"), "rag"))
-from rag_full import PROMPT_TMPL, PROMPT_VALIDACION  # noqa: E402
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+_RAG_HOME = Path(os.environ.get("RAG_HOME", _REPO_ROOT / "core"))
+sys.path.insert(0, str(_RAG_HOME / "rag"))
+from rag_full import PROMPT_TMPL, PROMPT_VALIDACION
 
 
 class RAGState(TypedDict, total=False):
@@ -30,13 +33,13 @@ class RAGState(TypedDict, total=False):
     question: str              # modo ask
     section: str               # modo validate: lo redactado en el TDR
     indication: str            # modo validate: lo exigido por la DGA
-    query: Optional[str]       # query de retrieval opcional (override)
-    sources: List[str]         # artículos recuperados
+    query: str | None       # query de retrieval opcional (override)
+    sources: list[str]         # artículos recuperados
     answer: str                # texto generado por el LLM
     verdict: str               # modo validate: CUMPLE | PARCIAL | NO CUMPLE
     article: str               # modo validate: artículo citado
     reason: str                # modo validate: motivo
-    unsupported: List[str]     # citas no respaldadas (guardrail)
+    unsupported: list[str]     # citas no respaldadas (guardrail)
 
 
 def build_rag_graph(rag):
@@ -55,9 +58,9 @@ def build_rag_graph(rag):
             prompt = PROMPT_VALIDACION.format(
                 indicacion=state["indication"], seccion=state["section"], context=ctx)
             text = rag._gen(prompt, max_tokens=400)
-            mv = re.search(r"VEREDICTO:\s*(NO\s+CUMPLE|CUMPLE|PARCIAL)", text, re.I)
-            ma = re.search(r"ART[ÍI]CULO:\s*(.+)", text, re.I)
-            mm = re.search(r"MOTIVO:\s*(.+)", text, re.I)
+            mv = re.search(r"VEREDICTO:\s*(NO\s+CUMPLE|CUMPLE|PARCIAL)", text, re.IGNORECASE)
+            ma = re.search(r"ART[ÍI]CULO:\s*(.+)", text, re.IGNORECASE)
+            mm = re.search(r"MOTIVO:\s*(.+)", text, re.IGNORECASE)
             return {
                 "answer": text,
                 "verdict": re.sub(r"\s+", " ", mv.group(1)).upper() if mv else "?",

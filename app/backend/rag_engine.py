@@ -10,22 +10,30 @@ por eso se carga UNA sola vez al arrancar el backend y se mantiene en memoria.
 """
 import os
 import sys
+from pathlib import Path
 
-# Raíz del proyecto RAG (core: rag/, venv v/). Configurable; por defecto la instalación en dev/.
-DEV = os.environ.get("RAG_HOME", "/mnt/d/PROYECTOS/RAG/dev")
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+_DATA_DIR = Path(os.environ.get("RAG_DATA_DIR", _REPO_ROOT / "data"))
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", _DATA_DIR / "docs"))
+
+# Raíz del proyecto RAG (core: rag/). Configurable; por defecto core/ en el repositorio.
+DEV = os.environ.get("RAG_HOME", str(_REPO_ROOT / "core"))
 sys.path.insert(0, os.path.join(DEV, "rag"))          # para importar rag_full / oci_genai
 
-from rag_full import RAG  # noqa: E402
+from rag_full import RAG
 
 # Documento base de conocimiento: Reglamento de la Ley 32069 (procesado con MinerU)
-MD = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/2364207-1/auto/2364207-1.md"
+MD = os.environ.get(
+    "RAG_BASE_MD",
+    str(_DOCS_DIR / "test_avanzado" / "2364207-1" / "auto" / "2364207-1.md"),
+)
 MODEL = "cohere.command-a-03-2025 (OCI Generative AI)"
 DOC_NOMBRE = "Reglamento de la Ley N° 32069 — Contrataciones Públicas"
 
 _rag = None
 
 
-INGESTA_DIR = "/mnt/d/PROYECTOS/RAG/DOCS/ingesta"   # markdown de documentos ingestados por el portal
+INGESTA_DIR = os.environ.get("RAG_INGESTA_DIR", str(_DOCS_DIR / "ingesta"))   # markdown de documentos ingestados por el portal
 
 
 def get_rag():

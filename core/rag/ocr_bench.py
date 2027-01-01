@@ -10,7 +10,7 @@ Para cada modelo:
 
 Ejecutar:  python rag/ocr_bench.py
 """
-import time, base64, json, urllib.request
+import base64, json, os, time, urllib.request
 from pathlib import Path
 
 import fitz  # PyMuPDF
@@ -20,13 +20,14 @@ MODELOS = ["deepseek-ocr:3b", "granite3.2-vision:latest"]
 DPI = 200  # resolución del render (más alto = más nítido pero más lento)
 PROMPT = ("Extrae y transcribe TODO el texto de este documento exactamente como "
           "aparece, respetando el orden de lectura. No añadas comentarios.")
-OUT = Path("/mnt/d/PROYECTOS/RAG/DOCS/ocr_out")
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+OUT = _DOCS_DIR / "ocr_out"
 
 # (ruta, páginas 0-indexed o None = todas)
 DOCS = [
-    ("/mnt/d/PROYECTOS/RAG/DOCS/recepcion W-13555 (3).pdf", None),
-    ("/mnt/d/PROYECTOS/RAG/DOCS/contrato pagina 3.pdf", None),
-    ("/mnt/d/PROYECTOS/RAG/DOCS/2364207-1-5paginas.pdf", [0, 1]),  # muestra de 2 págs
+    (str(_DOCS_DIR / "recepcion W-13555 (3).pdf"), None),
+    (str(_DOCS_DIR / "contrato pagina 3.pdf"), None),
+    (str(_DOCS_DIR / "2364207-1-5paginas.pdf"), [0, 1]),  # muestra de 2 págs
 ]
 
 

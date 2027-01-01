@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  ci:
+    uses: jll-factory/ci-standard/.github/workflows/ci-python-node.yml@v1
+    with:
+      python_dir: "."
+      python_version: "3.12"
+      run_python: true
+      ruff_paths: "core/rag/config.py app/backend tests"
+      pytest_args: "tests -q"
+      run_frontend: true
+      frontend_dir: "app/frontend"
+      node_version: "20"
+      run_osv: true

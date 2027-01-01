@@ -1,6 +1,6 @@
 # Reporte consolidado — Evaluación de motores OCR / extracción para RAG
 
-**Proyecto:** RAG documental (NEORA)
+**Proyecto:** RAG documental (rag-normativo-32069)
 **Fecha:** 2026-06-08
 **Hardware:** NVIDIA RTX 4070 SUPER (12 GB VRAM) · WSL2
 **Objetivo:** elegir el motor de **carga/extracción** de documentos (texto + tablas) para el pipeline RAG, priorizando calidad, ausencia de alucinación y licencia apta para uso comercial.
@@ -22,7 +22,7 @@ Se evaluaron **6 motores** sobre 3 documentos reales en español (recepción ima
 
 | Documento | Páginas | Tipo / reto | Notas |
 |---|---|---|---|
-| `recepcion W-13555 (3).pdf` | 1 | **PDF imagen rotado 90°** | Formulario; tablas sin bordes; datos: NEORA S.A.C, 580.00, Total 1,160.00 |
+| `recepcion W-13555 (3).pdf` | 1 | **PDF imagen rotado 90°** | Formulario; tablas sin bordes; datos: PROVEEDOR EJEMPLO S.A.C., 580.00, Total 1,160.00 |
 | `contrato pagina 3.pdf` | 1 | **2 columnas + 6 tablas** | Tabla "Hito" con 4 filas (la fila 4 es la prueba difícil) |
 | `2364207-1-5paginas.pdf` | 5 | **3 columnas** (El Peruano) | Reglamento legal; Art. 1→17; prueba de orden de lectura |
 
@@ -58,7 +58,7 @@ Se evaluaron **6 motores** sobre 3 documentos reales en español (recepción ima
 
 ### Pruebas clave (verdad de terreno)
 
-- **Proveedor real = NEORA S.A.C · Sub Total = 580.00 · Total = 1,160.00**
+- **Proveedor real = PROVEEDOR EJEMPLO S.A.C. · Sub Total = 580.00 · Total = 1,160.00**
   - ✅ Acertaron: Oracle, MinerU, Marker, PP-Structure
   - 🔴 Alucinaron: deepseek ("Pavila Wener", 560), granite ("NEVADA", 590)
 - **Tabla Hito (4 filas, % suman 100%)**
