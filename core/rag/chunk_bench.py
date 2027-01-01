@@ -11,7 +11,9 @@ Las estrategias que usan embeddings (SemanticChunker) van en la Fase B.
 
 Ejecutar:  python rag/chunk_bench.py
 """
-import re, glob
+import glob
+import os
+import re
 from pathlib import Path
 
 import tiktoken
@@ -36,7 +38,8 @@ def ntok(s: str) -> int:
 
 def cargar_docs():
     docs = {}
-    for f in glob.glob("/mnt/d/PROYECTOS/RAG/DOCS/carga/mineru_out/**/*.md", recursive=True):
+    docs_dir = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+    for f in glob.glob(str(docs_dir / "carga" / "mineru_out" / "**" / "*.md"), recursive=True):
         nombre = Path(f).stem
         docs[nombre] = Path(f).read_text(encoding="utf-8")
     return docs

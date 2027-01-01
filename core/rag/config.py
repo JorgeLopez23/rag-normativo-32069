@@ -2,14 +2,19 @@
 Configuración central del RAG.
 Aquí viven TODOS los parámetros ajustables en un solo lugar.
 """
+import os
 from pathlib import Path
 
 # --- Rutas ---
-DOCS_DIR = Path("/mnt/d/PROYECTOS/RAG/DOCS")          # PDFs fuente
-INDEX_DIR = Path(__file__).resolve().parent.parent / "faiss_index"  # dónde se guarda el índice
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+_CORE_DIR = Path(__file__).resolve().parent.parent
+_DATA_DIR = Path(os.environ.get("RAG_DATA_DIR", _PROJECT_ROOT / "data"))
+
+DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", _DATA_DIR / "docs"))   # PDFs fuente
+INDEX_DIR = Path(os.environ.get("RAG_INDEX_DIR", _CORE_DIR / "faiss_index"))  # dónde se guarda el índice
 
 # --- Servicios Ollama (corren en tu contenedor Docker "Models-RAG") ---
-OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
 EMBED_MODEL = "nomic-embed-text-v2-moe:latest"        # modelo de embeddings (768 dims)
 #---- MODELOS ------------
 LLM_MODEL = "llama3.2:3b"

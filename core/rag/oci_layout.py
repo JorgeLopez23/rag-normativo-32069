@@ -12,20 +12,24 @@ Genera  DOCS/oci_out/<doc>_layout.txt  con el análisis estructural.
 
 Ejecutar:  python rag/oci_layout.py
 """
-import time, base64, json, configparser
+import base64, configparser, json, os, time
 from pathlib import Path
 
 import oci
 
-OCI_CONFIG = "/mnt/d/PROYECTOS/RAG/OCI/config/config"
-OCI_KEY = "/mnt/d/PROYECTOS/RAG/OCI/config/key.pem"
-ENV_FILE = "/mnt/d/PROYECTOS/RAG/OCI/config/.env"
-OUT = Path("/mnt/d/PROYECTOS/RAG/DOCS/oci_out")
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", _REPO_ROOT / "data" / "docs"))
+_OCI_DIR = Path(os.environ.get("OCI_CONFIG_DIR", _REPO_ROOT / "oci" / "config"))
+
+OCI_CONFIG = str(_OCI_DIR / "config")
+OCI_KEY = str(_OCI_DIR / "key.pem")
+ENV_FILE = str(_OCI_DIR / ".env")
+OUT = _DOCS_DIR / "oci_out"
 
 DOCS = [
-    "/mnt/d/PROYECTOS/RAG/DOCS/recepcion W-13555 (3).pdf",
-    "/mnt/d/PROYECTOS/RAG/DOCS/contrato pagina 3.pdf",
-    "/mnt/d/PROYECTOS/RAG/DOCS/2364207-1-5paginas.pdf",
+    str(_DOCS_DIR / "recepcion W-13555 (3).pdf"),
+    str(_DOCS_DIR / "contrato pagina 3.pdf"),
+    str(_DOCS_DIR / "2364207-1-5paginas.pdf"),
 ]
 
 

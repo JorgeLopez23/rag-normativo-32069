@@ -17,11 +17,12 @@ from marker.converters.pdf import PdfConverter
 from marker.models import create_model_dict
 from marker.output import text_from_rendered
 
-OUT = Path("/mnt/d/PROYECTOS/RAG/DOCS/marker_out")
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+OUT = _DOCS_DIR / "marker_out"
 DOCS = [
-    "/mnt/d/PROYECTOS/RAG/DOCS/recepcion W-13555 (3).pdf",
-    "/mnt/d/PROYECTOS/RAG/DOCS/contrato pagina 3.pdf",
-    "/mnt/d/PROYECTOS/RAG/DOCS/2364207-1-5paginas.pdf",
+    str(_DOCS_DIR / "recepcion W-13555 (3).pdf"),
+    str(_DOCS_DIR / "contrato pagina 3.pdf"),
+    str(_DOCS_DIR / "2364207-1-5paginas.pdf"),
 ]
 
 

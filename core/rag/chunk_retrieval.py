@@ -27,10 +27,10 @@ PREGUNTAS = [
     {"q": "¿Cuánto cuesta la Implementación del Portal de carga de CPEs?", "gt": "7,600"},
     {"q": "¿Cuánto cuesta la bolsa de 100 horas de desarrollo a demanda?", "gt": "3,600"},
     # CONTRATO — texto
-    {"q": "¿Cuál es el número de cuenta corriente de NEORA en el Banco de Crédito?", "gt": "193-2596392"},
+    {"q": "¿Cuál es el número de cuenta corriente del proveedor en el Banco de Crédito?", "gt": "193-2596392"},
     {"q": "¿Cuántos días dura la garantía tras la salida en vivo?", "gt": "salida en vivo"},
     # RECEPCIÓN
-    {"q": "¿Quién es el proveedor de la recepción W-13555?", "gt": "NEORA"},
+    {"q": "¿Quién es el proveedor de la recepción W-13555?", "gt": "PROVEEDOR EJEMPLO"},
     {"q": "¿Cuál es el monto total de la recepción?", "gt": "1,160.00"},
     {"q": "¿Quién es el usuario que figura en la recepción?", "gt": "CHRISTIAN ALFREDO VERA"},
     # REGLAMENTO

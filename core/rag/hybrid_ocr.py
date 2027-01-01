@@ -12,17 +12,21 @@ JSON generado antes en `v_paddle` (table_res_list: pred_html + cell_box_list).
 
 Ejecutar:  python rag/hybrid_ocr.py ["ruta.pdf"]
 """
-import sys, base64, configparser, time, json, glob
+import base64, configparser, glob, json, os, sys, time
 from pathlib import Path
 
 import oci
 
-DOC = sys.argv[1] if len(sys.argv) > 1 else "/mnt/d/PROYECTOS/RAG/DOCS/recepcion W-13555 (3).pdf"
-PADDLE_DIR = Path("/mnt/d/PROYECTOS/RAG/DOCS/paddle_out")
-OUT = Path("/mnt/d/PROYECTOS/RAG/DOCS/hybrid_out")
-OCI_CONFIG = "/mnt/d/PROYECTOS/RAG/OCI/config/config"
-OCI_KEY = "/mnt/d/PROYECTOS/RAG/OCI/config/key.pem"
-ENV_FILE = "/mnt/d/PROYECTOS/RAG/OCI/config/.env"
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", _REPO_ROOT / "data" / "docs"))
+_OCI_DIR = Path(os.environ.get("OCI_CONFIG_DIR", _REPO_ROOT / "oci" / "config"))
+
+DOC = sys.argv[1] if len(sys.argv) > 1 else str(_DOCS_DIR / "recepcion W-13555 (3).pdf")
+PADDLE_DIR = _DOCS_DIR / "paddle_out"
+OUT = _DOCS_DIR / "hybrid_out"
+OCI_CONFIG = str(_OCI_DIR / "config")
+OCI_KEY = str(_OCI_DIR / "key.pem")
+ENV_FILE = str(_OCI_DIR / ".env")
 MARGEN = 0.015  # tolerancia al comparar coordenadas normalizadas
 
 

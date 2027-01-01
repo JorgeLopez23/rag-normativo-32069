@@ -6,12 +6,14 @@ al escenario (responder SÍ/NO + justificación con el artículo). Mucho más ex
 
 Ejecutar:  python rag/test_rag_complejo.py
 """
-import sys, json, time
+import json, os, sys, time
+from pathlib import Path
 sys.path.insert(0, "rag")
 from rag_full import RAG
 
-MD = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/2364207-1/auto/2364207-1.md"
-OUT = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/resultados_qa_complejo.json"
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+MD = os.environ.get("RAG_BASE_MD", str(_DOCS_DIR / "test_avanzado" / "2364207-1" / "auto" / "2364207-1.md"))
+OUT = str(_DOCS_DIR / "test_avanzado" / "resultados_qa_complejo.json")
 
 # (escenario, respuesta jurídicamente correcta esperada)
 PREGUNTAS = [

@@ -1,7 +1,7 @@
 """
 oci_genai.py — Cliente para consumir modelos de OCI Generative AI (Cohere Command A).
 
-Lee la configuración de /mnt/d/PROYECTOS/RAG/OCI/config (config + key.pem + .env) y expone
+Lee la configuración de OCI_CONFIG_DIR (config + key.pem + .env) y expone
 una clase OCIGenAI con un método .chat() compatible en espíritu con ChatOllama.invoke().
 
 Modelo por defecto: cohere.command-a-03-2025 (MODEL_GEN_AI del .env), región sa-saopaulo-1.
@@ -11,12 +11,13 @@ Uso:
     llm = OCIGenAI()
     print(llm.chat("Explica en una frase qué es la Ley 32069."))
 """
+import configparser
 import json
 import os
-import configparser
+from pathlib import Path
 import oci
 
-CFG_DIR = "/mnt/d/PROYECTOS/RAG/OCI/config"
+CFG_DIR = os.environ.get("OCI_CONFIG_DIR", str(Path(__file__).resolve().parent.parent.parent / "oci" / "config"))
 
 
 def _load_oci_config(cfg_dir, profile="DEFAULT"):

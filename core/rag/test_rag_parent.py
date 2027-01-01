@@ -10,13 +10,15 @@ Mismas 7 preguntas. Mismo LLM (llama3.2:3b) y prompt razonador. NO se conecta al
 
 Ejecutar:  python -u rag/test_rag_parent.py
 """
-import sys, json, time
+import json, os, sys, time
+from pathlib import Path
 sys.path.insert(0, "rag")
 from rag_full import RAG
 from test_rag_complejo import PREGUNTAS
 
-MD = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/2364207-1/auto/2364207-1.md"
-OUT = "/mnt/d/PROYECTOS/RAG/DOCS/test_avanzado/resultados_qa_parent.json"
+_DOCS_DIR = Path(os.environ.get("RAG_DOCS_DIR", Path(__file__).resolve().parent.parent.parent / "data" / "docs"))
+MD = os.environ.get("RAG_BASE_MD", str(_DOCS_DIR / "test_avanzado" / "2364207-1" / "auto" / "2364207-1.md"))
+OUT = str(_DOCS_DIR / "test_avanzado" / "resultados_qa_parent.json")
 LLM = "llama3.2:3b"
 
 

@@ -8,7 +8,7 @@ const FASES = [
   { key: 'embeddings', label: 'Embeddings' },
   { key: 'indexado', label: 'Indexado' },
 ]
-const LEY_PATH = '/mnt/d/PROYECTOS/RAG/DOCS/completos/2300373-1.pdf'
+const LEY_PATH = import.meta.env.VITE_DEMO_PDF_PATH || 'data/docs/completos/2300373-1.pdf'
 
 export function Carga({ ready }: { ready: boolean }) {
   const [docs, setDocs] = useState<DocInfo[]>([])

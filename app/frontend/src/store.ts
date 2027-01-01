@@ -17,7 +17,7 @@ export interface Conversation {
   createdAt: number
 }
 
-const KEY = 'neora_conversations'
+const KEY = 'rag_normativo_32069_conversations'
 
 function load(): Conversation[] {
   try {
